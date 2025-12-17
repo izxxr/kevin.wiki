@@ -72,4 +72,39 @@ In this example, we are using the `tiny.en` model which is great for testing as 
 
 ***
 
-Once the hotword detector and STT provider are set, the assistant will be able to recognize commands through voice.
+Once the hotword detector and STT provider are set, the assistant will be able to recognize commands through voice. As an example, here is the same example as shown in getting started page with STT and TTS providers set:
+
+```python
+import kevin
+import webbrowser  # for looking up on Google
+
+inference = kevin.inference.HuggingFaceInferenceBackend(
+  "Qwen/Qwen3-4B-Instruct-2507",  # recommended model for most use cases
+  token="<hugging-face-access-token>"  # put generated hugging face access token here
+)
+
+stt = kevin.stt.FasterWhisperSTT("tiny.en", whisper_model_options={"compute_type": "int8"})
+tts = kevin.tts.PiperTTS("en_US-danny-low.onnx")  # ! put path to downloaded voice
+hotword_detector = kevin.hotwords.PorcupineHotwordDetector(
+    access_key="porcupine-access-key",  # ! put porcupine access key here
+    keywords=["hey siri"]
+)
+
+
+assistant = kevin.Kevin(inference=inference)
+
+# Tool is an action that assistant can perform. The class docstring is the description of
+# tool that assistant uses to understand when to call the tool. 'topic' is a string parameter
+# for this tool that will be extracted from user prompt by assistant.
+# For example, if I say "What are volcanoes?" This tool will be called with topic="volcanoes"
+@assistant.tool
+class LookupGoogle(kevin.tools.Function):
+    """Lookup a term, person, place, or any applicable concept on Google."""
+
+    topic: str
+
+    def callback(self, ast):
+        webbrowser.open(f"https://google.com/search?q={self.topic}")
+
+assistant.start()
+```
