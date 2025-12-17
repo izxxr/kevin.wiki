@@ -91,7 +91,7 @@ hotword_detector = kevin.hotwords.PorcupineHotwordDetector(
 )
 
 
-assistant = kevin.Kevin(inference=inference)
+assistant = kevin.Kevin(inference=inference, stt=stt, tts=tts, hotword_detector=hotword_detector)
 
 # Tool is an action that assistant can perform. The class docstring is the description of
 # tool that assistant uses to understand when to call the tool. 'topic' is a string parameter
