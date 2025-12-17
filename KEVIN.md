@@ -1,4 +1,3 @@
-# KEVIN
 > Acronym for **K**nowledgeable **E**ngine for **V**irtual and **I**ntelligent **N**avigation
 
 > Under active development! There may be bugs. Please [open an issue](https://github.com/izxxr/kevin/issues) if
