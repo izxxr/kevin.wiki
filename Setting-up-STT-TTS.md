@@ -24,9 +24,7 @@ assistant = kevin.Kevin(inference=..., tts=tts)
 
 The assistant's responses will now be processed through text-to-speech provider.
 
-## Setting up STT
-
-### Hotword Detection through Porcupine
+## Hotword Detection
 Hotword, wake word, or trigger words are words that are used to wake the assistant to make it listen to command such as "Hey Siri", "Hey Google", etc.
 
 Kevin provides hotword detection through the Porcupine wake word detection engine. Porcupine is an offline wake word detection engine that provides efficient and quick recognition of pre-defined wake words such as "Hey siri", "Hey google", etc. and also supports easily defining custom wake words.
@@ -51,7 +49,7 @@ assistant = kevin.Kevin(..., hotword_detector=hotword_detector)
 
 See Porcupine documentation to see how to train a model for custom wake words.
 
-### STT Provider
+## Speech-to-text
 For speech recognition for assistant commands, Kevin provides `faster-whisper` support. To start, install the faster-whisper library:
 
 ```
