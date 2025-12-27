@@ -8,14 +8,14 @@ Install the `pvporcupine` library:
 pip install pvporcupine
 ```
 
-You can now enable hotword detection through `PorcupineHotwordDetector` by providing your access key and the wake word to use. In this case, we are using "Hey siri" wake word:
+You can now enable hotword detection through `PorcupineWaker` by providing your access key and the wake word to use. In this case, we are using "Hey siri" wake word:
 
 ```python
-hotword_detector = kevin.hotwords.PorcupineHotwordDetector(
+waker = kevin.waker.PorcupineWaker(
     access_key="porcupine-access-key",  # put access key from porcupine console here
     keywords=["hey siri"],  # uses the pre-defined hey siri wake word
 )
-assistant = kevin.Kevin(..., hotword_detector=hotword_detector)
+assistant = kevin.Kevin(..., waker=waker)
 ```
 
 See Porcupine documentation to see how to train a model for custom wake words.
