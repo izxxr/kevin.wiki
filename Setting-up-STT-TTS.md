@@ -24,31 +24,6 @@ assistant = kevin.Kevin(inference=..., tts=tts)
 
 The assistant's responses will now be processed through text-to-speech provider.
 
-## Hotword Detection
-Hotword, wake word, or trigger words are words that are used to wake the assistant to make it listen to command such as "Hey Siri", "Hey Google", etc.
-
-Kevin provides hotword detection through the Porcupine wake word detection engine. Porcupine is an offline wake word detection engine that provides efficient and quick recognition of pre-defined wake words such as "Hey siri", "Hey google", etc. and also supports easily defining custom wake words.
-
-To start, login to https://console.picovoice.ai/ and copy the access token.
-
-Install the `pvporcupine` library:
-
-```
-pip install pvporcupine
-```
-
-You can now enable hotword detection through `PorcupineHotwordDetector` by providing your access key and the wake word to use. In this case, we are using "Hey siri" wake word:
-
-```python
-hotword_detector = kevin.hotwords.PorcupineHotwordDetector(
-    access_key="porcupine-access-key",  # put access key from porcupine console here
-    keywords=["hey siri"],  # uses the pre-defined hey siri wake word
-)
-assistant = kevin.Kevin(..., hotword_detector=hotword_detector)
-```
-
-See Porcupine documentation to see how to train a model for custom wake words.
-
 ## Speech-to-text
 For speech recognition for assistant commands, Kevin provides `faster-whisper` support. To start, install the faster-whisper library:
 
@@ -67,10 +42,24 @@ It may take a few seconds for your assistant to start the first time you enable 
 
 In this example, we are using the `tiny.en` model which is great for testing as it offers low latency and fair accuracy. You may use other better FasterWhisper models as per your use case. Simply change the model name and it will automatically be downloaded. We specify `"compute_type": "int8"` for quantization which lowers the model's resource usage on low end systems.
 
+## Wake Up Mechanism
+Wake up mechanism is required for assistants that intend to use speech mode i.e. use speech for commands.
+
+Wake mechanism could be a wakeword such as "Hey Siri", "Hey Google", etc. or simply a hotkey. Kevin provides
+support for both.
+
+In this example, we are going to use `kevin.waker.HotkeyWaker` waker with the hotkey `CTRL + /` that wakes the
+assistant:
+
+```python
+assistant = kevin.Kevin(
+    waker=kevin.waker.HotkeyWaker("ctrl+/"), ...
+)
+```
 
 ***
 
-Once the hotword detector and STT provider are set, the assistant will be able to recognize commands through voice. As an example, here is the same example as shown in getting started page with STT and TTS providers set:
+Once the waker and STT provider are set, the assistant will be able to recognize commands through voice. As an example, here is the same example as shown in getting started page with STT and TTS providers set:
 
 ```python
 import kevin
@@ -83,13 +72,10 @@ inference = kevin.inference.HuggingFaceInferenceBackend(
 
 stt = kevin.stt.FasterWhisperSTT("tiny.en", whisper_model_options={"compute_type": "int8"})
 tts = kevin.tts.PiperTTS("en_US-danny-low.onnx")  # ! put path to downloaded voice
-hotword_detector = kevin.hotwords.PorcupineHotwordDetector(
-    access_key="porcupine-access-key",  # ! put porcupine access key here
-    keywords=["hey siri"]
-)
+waker = kevin.waker.Waker("ctrl+/")
 
 
-assistant = kevin.Kevin(inference=inference, stt=stt, tts=tts, hotword_detector=hotword_detector)
+assistant = kevin.Kevin(inference=inference, stt=stt, tts=tts, waker=waker)
 
 # Tool is an action that assistant can perform. The class docstring is the description of
 # tool that assistant uses to understand when to call the tool. 'topic' is a string parameter
