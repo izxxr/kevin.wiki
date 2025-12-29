@@ -45,7 +45,7 @@ In this example, we are using the `tiny.en` model which is great for testing as 
 ## Wake Up Mechanism
 Wake up mechanism is required for assistants that intend to use speech mode i.e. use speech for commands.
 
-Wake mechanism could be a wakeword such as "Hey Siri", "Hey Google", etc. or simply a hotkey. Kevin provides
+Wake mechanism could be a wake word such as "Hey Siri", "Hey Google", etc. or simply a hotkey. Kevin provides
 support for both.
 
 In this example, we are going to use `kevin.waker.HotkeyWaker` waker with the hotkey `CTRL + /` that wakes the
@@ -56,6 +56,8 @@ assistant = kevin.Kevin(
     waker=kevin.waker.HotkeyWaker("ctrl+/"), ...
 )
 ```
+
+For wake word based wake mechanism, see [Wakeword Detection using Porcupine](https://github.com/izxxr/kevin/wiki/Wakeword-Detection-using-Porcupine) page.
 
 ***
 
